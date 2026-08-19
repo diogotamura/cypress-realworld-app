@@ -6,6 +6,22 @@ on:
       - "renovate/**"
 
 jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    container:
+      image: cypress/browsers:22.20.0
+      options: --user 1001
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Audits production dependencies only (--groups dependencies), so
+      # vulnerabilities that exist solely in devDependencies do not fail the
+      # build. The full CVE list (including transitive dependencies) is
+      # printed in the step output.
+      - name: Audit production dependencies
+        run: yarn audit --groups dependencies
+
   install:
     runs-on: ubuntu-latest
     container:

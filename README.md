@@ -149,6 +149,16 @@ yarn cypress:open
 | component | [src/(next to component)](./src)         |
 | unit      | [`src/__tests__`](./src/__tests__)       |
 
+## Dependency Vulnerability Scan
+
+To list known vulnerabilities (CVEs) in production dependencies, including transitive ones, run:
+
+```shell
+yarn audit --groups dependencies
+```
+
+Omit `--groups dependencies` to also include `devDependencies` in the audit. The same audit runs in CI (see the `dependency-audit` job in [.github/workflows/main.yml](./.github/workflows/main.yml)), and [Dependabot](./.github/dependabot.yml) opens weekly PRs to update vulnerable dependencies.
+
 ## Database
 
 - The local JSON database is located in [data/database.json](./data/database.json) and is managed with [lowdb].
